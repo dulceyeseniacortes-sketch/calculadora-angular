@@ -1,0 +1,80 @@
+<main class="page">
+  <section class="calculator" aria-labelledby="calculator-title">
+    <h1 id="calculator-title">Calculadora</h1>
+
+    <div class="screen">
+      <output class="display" aria-label="Pantalla" aria-live="polite" aria-atomic="true">
+        {{ calculadora.display() }}
+      </output>
+      <p class="error" aria-live="polite">{{ calculadora.errorMessage() }}</p>
+    </div>
+
+    <div class="keypad">
+      <button class="utility span-two" type="button" (click)="calculadora.clear()">
+        AC
+      </button>
+      <button
+        class="utility"
+        type="button"
+        aria-label="Borrar último dígito"
+        (click)="calculadora.deleteLast()"
+      >
+        DEL
+      </button>
+      <button
+        class="operator"
+        type="button"
+        aria-label="Dividir"
+        (click)="elegirOperacion('÷')"
+      >
+        ÷
+      </button>
+
+      <button type="button" (click)="calculadora.inputDigit('7')">7</button>
+      <button type="button" (click)="calculadora.inputDigit('8')">8</button>
+      <button type="button" (click)="calculadora.inputDigit('9')">9</button>
+      <button
+        class="operator"
+        type="button"
+        aria-label="Multiplicar"
+        (click)="elegirOperacion('×')"
+      >
+        ×
+      </button>
+
+      <button type="button" (click)="calculadora.inputDigit('4')">4</button>
+      <button type="button" (click)="calculadora.inputDigit('5')">5</button>
+      <button type="button" (click)="calculadora.inputDigit('6')">6</button>
+      <button
+        class="operator"
+        type="button"
+        aria-label="Restar"
+        (click)="elegirOperacion('−')"
+      >
+        −
+      </button>
+
+      <button type="button" (click)="calculadora.inputDigit('1')">1</button>
+      <button type="button" (click)="calculadora.inputDigit('2')">2</button>
+      <button type="button" (click)="calculadora.inputDigit('3')">3</button>
+      <button
+        class="operator"
+        type="button"
+        aria-label="Sumar"
+        (click)="elegirOperacion('+')"
+      >
+        +
+      </button>
+
+      <button class="span-two" type="button" (click)="calculadora.inputDigit('0')">
+        0
+      </button>
+      <button type="button" aria-label="Punto decimal" (click)="calculadora.inputDecimal()">
+        .
+      </button>
+      <button class="equals" type="button" aria-label="Resultado" (click)="calculadora.calculate()">
+        =
+      </button>
+    </div>
+  </section>
+</main>
