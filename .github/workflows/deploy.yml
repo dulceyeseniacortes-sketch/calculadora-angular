@@ -36,11 +36,10 @@ jobs:
       - name: Build Angular
         run: npm run build -- --base-href=/calculadora-angular/
 
-      - name: Upload artifact
+           - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-  path: dist/calculadora/browser 
-
+          path: dist/calculadora/browser
   deploy:
     environment:
       name: github-pages
